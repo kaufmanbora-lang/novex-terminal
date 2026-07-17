@@ -1,0 +1,385 @@
+.siteHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  width: 100%;
+  height: 76px;
+  padding: 0;
+  color: #0b2239;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(11, 111, 174, 0.14);
+  box-shadow: 0 8px 28px rgba(4, 48, 79, 0.09);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.inner {
+  width: min(1280px, calc(100% - 48px));
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.logo {
+  width: 218px;
+  height: 56px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(11, 111, 174, 0.14);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 22px rgba(4, 48, 79, 0.08);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.logo:hover {
+  border-color: rgba(11, 111, 174, 0.3);
+  box-shadow: 0 9px 28px rgba(4, 48, 79, 0.12);
+  transform: translateY(-1px);
+}
+
+.logo:focus-visible,
+.navigation a:focus-visible,
+.languageSwitcher button:focus-visible,
+.menuButton:focus-visible,
+.menuBackdrop:focus-visible {
+  outline: 3px solid rgba(101, 201, 241, 0.72);
+  outline-offset: 3px;
+}
+
+.logoImage {
+  display: block;
+  width: 198px;
+  height: 46px;
+  background: url("/novex-terminal-logo.png") center 53.6% / 240px auto no-repeat;
+}
+
+.navigation {
+  position: static;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(17px, 2vw, 31px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #24435c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-left: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navigation::-webkit-scrollbar { display: none; }
+
+.navigation a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0;
+  color: #24435c;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: color 160ms ease;
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b6fae, #65c9f1);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: #0b6fae;
+}
+
+.navigation a:hover::after,
+.navigation a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.languageSwitcher {
+  position: relative;
+  z-index: 103;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(11, 111, 174, 0.18);
+  border-radius: 11px;
+  background: #eef9ff;
+}
+
+.languageSwitcher button {
+  min-width: 52px;
+  height: 34px;
+  padding: 0 10px;
+  color: #31536c;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.languageSwitcher button:hover {
+  color: #0b6fae;
+}
+
+.languageSwitcher .languageActive {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0b6fae, #29add9);
+  box-shadow: 0 4px 12px rgba(11, 111, 174, 0.22);
+}
+
+.languageShort {
+  display: none;
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #0b5f98;
+  border: 1px solid rgba(11, 111, 174, 0.18);
+  border-radius: 12px;
+  background: #eef9ff;
+  cursor: pointer;
+}
+
+.menuBackdrop {
+  display: none;
+}
+
+.spacer {
+  height: 76px;
+}
+
+@media (max-width: 1060px) {
+  .inner {
+    width: min(100% - 32px, 1280px);
+  }
+
+  .navigation {
+    gap: 13px;
+    font-size: 11px;
+  }
+
+  .logo {
+    width: 196px;
+  }
+
+  .logoImage {
+    width: 180px;
+    background-size: 220px auto;
+  }
+
+  .languageSwitcher button {
+    min-width: 43px;
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 900px) {
+  .siteHeader {
+    height: 68px;
+    z-index: 100;
+  }
+
+  .inner {
+    width: calc(100% - 28px);
+    gap: 6px;
+  }
+
+  .logo {
+    width: 188px;
+    height: 50px;
+    border-radius: 10px;
+  }
+
+  .logoImage {
+    width: 172px;
+    height: 42px;
+    background-size: 210px auto;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    position: relative;
+    z-index: 103;
+  }
+
+  .languageSwitcher {
+    margin-left: auto;
+    padding: 2px;
+  }
+
+  .languageSwitcher button {
+    width: 38px;
+    min-width: 38px;
+    height: 44px;
+    padding: 0;
+    font-size: 11px;
+  }
+
+  .languageLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .languageShort {
+    display: inline;
+  }
+
+  .navigation {
+    position: fixed;
+    z-index: 102;
+    inset: 68px 0 0;
+    width: 100%;
+    height: calc(100dvh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2.7vh, 24px);
+    max-height: none;
+    padding: 30px 20px max(30px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 170ms ease, transform 170ms ease, visibility 170ms ease;
+  }
+
+  .navigationOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .navigation a {
+    width: min(100%, 340px);
+    min-height: 50px;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: clamp(23px, 7vw, 32px);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0, 21, 38, 0.52);
+    transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+  }
+
+  .navigation a::after {
+    display: none;
+  }
+
+  .navigation a:first-child {
+    color: #ffffff;
+  }
+
+  .navigation a:hover,
+  .navigation a:focus-visible,
+  .navigation a:active {
+    color: #8ee6ff;
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.025);
+  }
+
+  .menuBackdrop {
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 99;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: rgba(3, 29, 48, 0.48);
+    backdrop-filter: blur(18px) saturate(115%);
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
+    cursor: default;
+  }
+
+  .spacer {
+    height: 68px;
+  }
+
+  :global(body.mobile-menu-open) .siteHeader ~ *:not(.menuBackdrop) {
+    filter: blur(10px);
+    transform: scale(1.012);
+    transform-origin: center top;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .inner {
+    width: calc(100% - 20px);
+  }
+
+  .logo {
+    width: 152px;
+  }
+
+  .logoImage {
+    width: 140px;
+    background-size: 176px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .navigation,
+  .navigation a,
+  .navigation a::after,
+  .languageSwitcher button {
+    transition: none;
+  }
+}

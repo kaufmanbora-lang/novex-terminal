@@ -1,0 +1,166 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(3, 36, 58, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dialog {
+  width: min(520px, 100%);
+  padding: 30px;
+  color: #0b2239;
+  border: 1px solid rgba(11, 111, 174, 0.18);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(101, 201, 241, 0.2), transparent 36%),
+    #ffffff;
+  box-shadow: 0 28px 90px rgba(3, 39, 63, 0.32);
+}
+
+.logo {
+  display: block;
+  width: 196px;
+  height: 48px;
+  margin: -4px 0 24px;
+  background: url("/novex-terminal-logo.png") center 53.6% / 238px auto no-repeat;
+}
+
+.headingIcon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  color: #ffffff;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #0b6fae, #20a8d1);
+  box-shadow: 0 10px 24px rgba(11, 111, 174, 0.22);
+}
+
+.eyebrow {
+  color: #0b6fae;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.dialog h1 {
+  margin: 8px 0 11px;
+  font-size: clamp(27px, 5vw, 35px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.dialog p {
+  margin: 0;
+  color: #52677a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.checkCard {
+  display: grid;
+  grid-template-columns: 28px 28px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  min-height: 74px;
+  margin-top: 24px;
+  margin-bottom: 0;
+  padding: 13px 15px;
+  color: #173a55;
+  border: 1px solid rgba(11, 111, 174, 0.22);
+  border-radius: 14px;
+  background: #f4fbff;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.checkCard:hover {
+  transform: translateY(-1px);
+  border-color: rgba(11, 111, 174, 0.46);
+  background: #eaf7ff;
+}
+
+.checkCard input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: #0b6fae;
+}
+
+.checkVisual {
+  display: grid;
+  place-items: center;
+  color: #0b6fae;
+}
+
+.checkCard strong {
+  font-size: 15px;
+}
+
+.shield {
+  color: #65bfe5;
+}
+
+.checking {
+  cursor: wait;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  color: #8d2f2f;
+  border-radius: 10px;
+  background: #fff1f1;
+  font-size: 12px;
+}
+
+.error button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  background: #0b6fae;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.checking .checkVisual {
+  animation: spin 800ms linear infinite;
+}
+
+.checkCard:focus-within {
+  outline: 3px solid rgba(101, 201, 241, 0.65);
+  outline-offset: 3px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 520px) {
+  .backdrop { align-items: end; padding: 12px; }
+  .dialog { padding: 25px 19px 20px; border-radius: 20px; }
+  .logo { width: 180px; height: 44px; margin-bottom: 18px; background-size: 220px auto; }
+  .checkCard { grid-template-columns: 26px 26px minmax(0, 1fr) 28px; padding: 12px; }
+  .checkCard strong { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkCard { transition: none; }
+}

@@ -1,0 +1,12 @@
+# Novex Terminal
+
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /portal
+Disallow: /portal/
+Disallow: /request
+Disallow: /request/

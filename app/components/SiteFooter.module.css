@@ -1,0 +1,254 @@
+.siteFooter {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: #24435c;
+  border: 0;
+  border-top: 1px solid rgba(11, 111, 174, 0.16);
+  background: #ffffff;
+  box-shadow: 0 -12px 34px rgba(4, 48, 79, 0.06);
+  font-size: 13px;
+}
+
+.siteFooter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #0b6fae, #65c9f1 52%, #0b6fae);
+}
+
+.inner {
+  display: grid;
+  width: min(1280px, calc(100% - 48px));
+  min-height: 238px;
+  margin: 0 auto;
+  padding: 42px 0 34px;
+  grid-template-columns: minmax(240px, 1fr) minmax(360px, 1.25fr) minmax(230px, 0.8fr);
+  align-items: start;
+  gap: clamp(34px, 5vw, 76px);
+}
+
+.brand,
+.legal {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo {
+  display: flex;
+  width: 218px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: inherit;
+  border: 1px solid rgba(11, 111, 174, 0.14);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 22px rgba(4, 48, 79, 0.08);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.logo:hover {
+  border-color: rgba(11, 111, 174, 0.3);
+  box-shadow: 0 9px 28px rgba(4, 48, 79, 0.12);
+  transform: translateY(-1px);
+}
+
+.logoImage {
+  display: block;
+  width: 198px;
+  height: 46px;
+  background: url("/novex-terminal-logo.png") center 53.6% / 240px auto no-repeat;
+}
+
+.brand p {
+  max-width: 310px;
+  margin: 18px 0 0;
+  color: #61798c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.navigation {
+  position: static;
+  inset: auto;
+  display: grid;
+  padding: 5px 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 24px;
+  color: #24435c;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.siteFooter .navigation a {
+  position: relative;
+  display: flex;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 0 0 16px;
+  color: #24435c;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 750;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.siteFooter .navigation a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65c9f1;
+  box-shadow: 0 0 0 4px rgba(101, 201, 241, 0.14);
+}
+
+.siteFooter .navigation a:hover {
+  color: #0b6fae;
+  background: #f1f9fd;
+  transform: translateX(2px);
+}
+
+.legal {
+  gap: 10px;
+}
+
+.siteFooter .privacyButton {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  color: #ffffff;
+  border: 1px solid #0b6fae;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0b6fae, #159bd7);
+  box-shadow: 0 10px 22px rgba(11, 111, 174, 0.16);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.privacyButton:hover {
+  box-shadow: 0 14px 28px rgba(11, 111, 174, 0.24);
+  transform: translateY(-1px);
+}
+
+.siteFooter .photoCredits {
+  display: inline-flex;
+  width: auto;
+  min-height: 40px;
+  align-items: center;
+  color: #41627a;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.photoCredits:hover {
+  color: #0b6fae;
+}
+
+.legal p {
+  margin: 5px 0 0;
+  color: #7b8e9c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.logo:focus-visible,
+.siteFooter .navigation a:focus-visible,
+.privacyButton:focus-visible,
+.photoCredits:focus-visible {
+  outline: 3px solid rgba(101, 201, 241, 0.72);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    width: min(100% - 32px, 720px);
+    min-height: 0;
+    padding: 36px 0 30px;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 36px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .brand p {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .inner {
+    width: calc(100% - 36px);
+    padding: 32px 0 28px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo {
+    width: 202px;
+    height: 54px;
+  }
+
+  .logoImage {
+    width: 184px;
+    height: 44px;
+    background-size: 224px auto;
+  }
+
+  .navigation {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+  }
+
+  .siteFooter .navigation a {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .legal {
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .siteFooter .photoCredits {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .navigation a,
+  .privacyButton {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

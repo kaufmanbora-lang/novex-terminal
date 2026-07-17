@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1783776212401,
+      "tag": "0000_unusual_captain_flint",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1783799128581,
+      "tag": "0001_dazzling_the_watchers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1783801303755,
+      "tag": "0002_translate_content_ukrainian",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1783841746493,
+      "tag": "0003_uneven_wolfpack",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1783847338006,
+      "tag": "0004_quote_requests",
+      "breakpoints": true
+    }
+  ]
+}
